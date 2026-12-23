@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useForm, FormProvider } from "react-hook-form";
 import { PageTransition } from "@/components/page-transition";
 import { TeacherForm } from "@/components/teacher-form";
@@ -106,7 +107,7 @@ export default function FormPage() {
     hasSchool: false,
     hasCombined: false,
     isReady: false,
-    message: "Upload a combined CSV or both a teacher file and a school file.",
+    message: "Upload one teacher CSV and one school CSV.",
   });
 
   const methods = useForm<FormValues>({
@@ -177,6 +178,12 @@ export default function FormPage() {
           </p>
         </div>
 
+        <div className="mb-6 rounded-xl border border-line/50 bg-mint/10 p-4 text-sm text-ink">
+          <p>Try saved results from the H? Giang sample without a backend connection.</p>
+          <Button asChild variant="outline" size="sm" className="mt-3 rounded-full"><Link href="/statistics?demo=1">View demo results</Link></Button>
+          <p className="mt-2 text-xs text-muted">Running your own uploaded files or manual input requires the backend.</p>
+        </div>
+
         {/* Input mode toggle */}
         <div className="flex gap-2 mb-6">
           <Button
@@ -238,8 +245,8 @@ export default function FormPage() {
                       </p>
                     </div>
                     <p className="text-xs text-muted mb-4">
-                      Upload one combined CSV or a teacher/school CSV pair. The
-                      optimizer will merge supported district exports, parse the
+                      Upload one teacher CSV and one school CSV. The
+                      optimizer will merge the files, parse the
                       data, and generate an assignment plan using Min-Cost Max-Flow.
                     </p>
                     <div className="mb-4 rounded-lg border border-line/50 bg-mint/10 px-3 py-2 text-xs text-ink">
@@ -300,8 +307,7 @@ export default function FormPage() {
                   </h3>
                   <div className="space-y-2 text-xs text-muted">
                     <p className="leading-relaxed">
-                      Use either the combined template below, or upload separate
-                      teacher and school CSV files like the Hà Giang / Lai Châu datasets.
+                      Upload separate teacher and school CSV files, using the sample files as a guide.
                     </p>
                     <div className="flex items-start gap-2">
                       <ChalkboardTeacher size={14} weight="bold" className="text-emerald mt-0.5 shrink-0" />
@@ -320,8 +326,8 @@ export default function FormPage() {
                     <div className="flex items-start gap-2">
                       <Clock size={14} weight="bold" className="text-emerald mt-0.5 shrink-0" />
                       <span>
-                        <strong className="text-ink">demand</strong> rows:
-                        school_id, subject, hours
+                        <strong className="text-ink">demand</strong> columns in the school file:
+                        demand_Math, demand_English, and other subjects
                       </span>
                     </div>
                   </div>

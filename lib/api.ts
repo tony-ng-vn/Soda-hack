@@ -13,15 +13,15 @@ export async function postJson<T>(url: string, payload: unknown): Promise<T> {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error || `Request failed: ${res.status}`);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `Backend unavailable or request failed (${res.status}). Try the saved demo results.`);
   return data;
 }
 
 export async function postForm<T>(url: string, formData: FormData): Promise<T> {
   const res = await fetch(url, { method: "POST", body: formData });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error || `Request failed: ${res.status}`);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `Backend unavailable or request failed (${res.status}). Try the saved demo results.`);
   return data;
 }
 

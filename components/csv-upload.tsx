@@ -5,7 +5,6 @@ import { UploadSimple, FileText, Lightning, X } from "@phosphor-icons/react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { API_URLS } from "@/lib/constants";
 
 const DEMO_DATASETS = [
   {
@@ -88,7 +87,7 @@ export function CsvUpload({
           hasSchool: false,
           hasCombined: false,
           isReady: false,
-          message: "Upload a combined CSV or both a teacher file and a school file.",
+          message: "Upload one teacher CSV and one school CSV.",
         };
         setFileStatuses([]);
         onStatusChange(emptyStatus);
@@ -117,13 +116,14 @@ export function CsvUpload({
       let isReady = false;
 
       if (hasUnknown) {
-        message = "One or more files could not be identified. Use a teacher, school, or combined CSV format.";
+        message = "One or more files could not be identified. Use separate teacher and school CSV files.";
       } else if (hasCombined) {
-        isReady = true;
-        message = "Ready to run with a combined CSV.";
-      } else if (hasTeacher && hasSchool) {
+        message = "Combined CSV files are not accepted. Upload separate teacher and school files.";
+      } else if (hasTeacher && hasSchool && files.length === 2) {
         isReady = true;
         message = "Ready to run with teacher and school files.";
+      } else if (hasTeacher && hasSchool) {
+        message = "Upload exactly one teacher file and one school file.";
       } else if (hasTeacher) {
         message = "Missing school file.";
       } else if (hasSchool) {
@@ -236,7 +236,7 @@ export function CsvUpload({
             <>
               <UploadSimple size={22} weight="duotone" className="text-muted/50" />
               <p className="text-sm text-muted">Drop one or more CSV files here or click to browse</p>
-              <p className="text-xs text-muted/60">Accepts a combined CSV or separate teacher and school CSV files</p>
+              <p className="text-xs text-muted/60">Upload one teacher CSV and one school CSV</p>
             </>
           )}
           <input
@@ -297,9 +297,10 @@ export function CsvUpload({
             </div>
           </div>
         )}
-        <a href={API_URLS.csvTemplate} className="text-xs font-semibold text-emerald no-underline hover:underline">
-          Download combined CSV template
-        </a>
+        <div className="flex flex-wrap gap-4">
+          <a href="/teachers_hagiang.csv" download className="text-xs font-semibold text-emerald hover:underline">Download teacher sample</a>
+          <a href="/schools_hagiang.csv" download className="text-xs font-semibold text-emerald hover:underline">Download school sample</a>
+        </div>
       </CardContent>
     </Card>
   );

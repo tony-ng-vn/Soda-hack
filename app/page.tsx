@@ -123,7 +123,7 @@ export default function LandingPage() {
               asChild
               className="rounded-full px-7 h-12 text-[15px] border-line text-ink hover:bg-white/80 dark:hover:bg-white/10"
             >
-              <Link href="/statistics">View Demo Results</Link>
+              <Link href="/statistics?demo=1">View Demo Results</Link>
             </Button>
           </motion.div>
 

@@ -117,26 +117,13 @@ Important:
 - For `POST /api/optimizer/json` and `POST /api/optimizer/csv`, `effective_urgency` is metadata for monitoring/UI and does not change C++ optimizer objective.
 - Urgency affects optimization only in event-driven re-optimization (`/events`, `/reoptimize`) via switching-penalty logic in Python reoptimizer.
 
+### Demo without the backend
+
+Choose **View Demo Results** on the landing or input page. The dashboard displays a saved run produced by the C++ optimizer using the separate `public/teachers_hagiang.csv` and `public/schools_hagiang.csv` sample files. It also falls back to that run when current results cannot be retrieved. Demo results are labeled and do not reflect uploaded or manually entered data; running new inputs requires the Flask backend. The sample files can be downloaded separately on the input page.
+
 ### CSV format for upload
-The download template is the combined single-file format:
 
-```csv
-entity,id,name,capacity,subjects,lat,lng,priority,school_id,subject,hours
-```
-
-Supported row types:
-- `teacher`: use `id,name,capacity,subjects,lat,lng` (`subjects` split by `|`, `,`, or `;`)
-- `school`: use `id,name,priority,lat,lng`
-- `demand`: use `school_id,subject,hours`
-
-The backend also accepts separate district export files such as:
-- `teachers_hagiang.csv` / `teachers_laichau.csv`
-- `schools_hagiang.csv` / `schools_laichau.csv`
-
-If you use separate teacher and school files, upload both together so the optimizer has both sides of the input.
-
-Download template:
-- `http://127.0.0.1:5001/api/optimizer/csv-template`
+Upload exactly two separate district export files: one teacher CSV and one school CSV. The sample files on the input page show the supported columns; the school file contains `demand_` columns for each subject. The frontend requires both files before running the optimizer.
 
 ## Benchmark and plots (MCMF vs Greedy)
 Run multi-scenario benchmark and generate comparison charts:
