@@ -1,7 +1,41 @@
 # Soda Hackathon - Teacher Allocation Optimizer
 
+## Demo
+
+![Teacher Allocation Optimizer home page](docs/images/dashboard.png)
+*Home page: start an allocation or view the saved demo results.*
+
+![Data input page with separate teacher and school CSV samples](docs/images/input.png)
+*Data input: upload separate teacher and school CSV files or enter data manually.*
+
+![Min-Cost Max-Flow allocation results](docs/images/optimized.png)
+*Optimized results: review coverage, travel, workload, and unmet teaching demand.*
+
+![Greedy baseline allocation results](docs/images/baseline.png)
+*Greedy baseline: switch algorithms to compare the same input dataset.*
+
+![Coverage gap matrix by school and subject](docs/images/report.png)
+*Coverage gap matrix: identify covered, partially covered, and unmet needs by school and subject.*
+
+![Comparison of optimizer and greedy baseline travel and workload](docs/images/benchmark.png)
+*Results comparison: compare travel distance and workload variation for the two algorithms.*
+
 ## Architecture
-Web UI (Next.js) -> Flask API -> C++ Core Engine (MCMF + Greedy baseline + KPI) -> JSON results -> Next.js statistics dashboard
+
+```mermaid
+flowchart LR
+    User[User] --> UI[Next.js frontend]
+    UI -->|Teacher and school CSVs or manual input| API[Flask API]
+    API -->|Normalized input| Engine[C++ allocation engine]
+    Engine --> MCMF[Min-Cost Max-Flow]
+    Engine --> Greedy[Greedy baseline]
+    MCMF --> KPI[Allocation results and KPIs]
+    Greedy --> KPI
+    KPI -->|JSON results| API
+    API -->|Results| UI
+    Demo[Saved optimizer demo results] -->|Demo mode or backend unavailable| UI
+    UI --> Dashboard[Results dashboard]
+```
 
 ## Project structure
 - `src/main.cpp`: app entrypoint
